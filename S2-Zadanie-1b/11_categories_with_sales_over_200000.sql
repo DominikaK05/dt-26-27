@@ -4,7 +4,7 @@
 -- pre každý riadok vonkajšieho dotazu overiť, či sa v rovnakej produktovej kategorii nachadza aspoň jedna transakcia, ktorej total_amount presahuje hodnotu 200000
 -- riešenie vytvoriť pomocou operátora EXITS a korelovaného vnoreného dotazu
 
-SELECT *
+SELECT product_category, product_name, total_amount
 FROM flourmills_sales db1
 WHERE EXISTS (
     SELECT 1
