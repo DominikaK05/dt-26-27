@@ -1,0 +1,9 @@
+,Počet chýb,Procento chýb (%)
+invalid_order_id_format,0,0.0
+duplicate_order_id,22,11.0
+invalid_region,42,21.0
+invalid_quantity,20,10.0
+invalid_sales_amount,52,26.0
+invalid_discount,29,14.5
+invalid_dates,39,19.5
+invalid_phone,34,17.0
