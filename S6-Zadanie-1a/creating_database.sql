@@ -1,57 +1,46 @@
--- creating database Movielens
+CREATE DATABASE movielens_star;
+USE movielens_star;
 
-CREATE DATABASE Movielens;
-
-CREATE TABLE fact_ratings(
-    id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES dim_users(id),
-    movie_id INT REFERENCES dim_movies(id),
-    rating INT,
-    rated_at TIMESTAMP
+CREATE TABLE dim_date (
+    dateID INT PRIMARY KEY,
+    full_date DATE,
+    day INT,
+    month INT,
+    month_name VARCHAR(15),
+    quarter INT,
+    year INT
 );
 
-CREATE TABLE dim_movies(
-    id SERIAL PRIMARY KEY,
-    title VARCHAR(255),
-    release_year CHAR(4)
-);
-
-CREATE TABLE dim_users(
-    id SERIAL PRIMARY KEY,
-    age INT REFERENCES dim_age_groups(id),
+CREATE TABLE dim_user (
+    userID INT PRIMARY KEY,
+    age INT,
     gender CHAR(1),
     zip_code VARCHAR(255),
-    occupation_id INT REFERENCES dim_occupations(id),
-    urerscol VARCHAR(45)
+    age_group VARCHAR(45),
+    occupation_name VARCHAR(255)
 );
 
-CREATE TABLE dim_tags(
-    id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES dim_users(id),
-    movie_id INT REFERENCES dim_movies(id),
-    tags VARCHAR(4000),
-    created_at TIMESTAMP
+CREATE TABLE dim_movie (
+    movieID INT PRIMARY KEY,
+    title VARCHAR(255),
+    release_year INT,
+    genres VARCHAR(500)
 );
 
------ OSTATNE TABULKY (pomocné dimenzie) ----
-
-CREATE TABLE dim_age_groups (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(45)
+CREATE TABLE dim_tag (
+    tagID INT PRIMARY KEY,
+    tag_text VARCHAR(400)
 );
 
-CREATE TABLE dim_occupations (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(255)
-);
-
-CREATE TABLE bridge_movies_genres (
-    id SERIAL PRIMARY KEY,
-    movie_id INT REFERENCES dim_movies(id),
-    genre_id INT REFERENCES dim_genres(id)
-);
-
-CREATE TABLE dim_genres (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(255)
+CREATE TABLE fact_ratings (
+    ratingsID INT PRIMARY KEY,
+    userID INT,
+    dateID INT,
+    movieID INT,
+    tagID INT,
+    rating DECIMAL(3,1),
+    CONSTRAINT fk_ratings_user FOREIGN KEY (userID) REFERENCES dim_user(userID),
+    CONSTRAINT fk_ratings_date FOREIGN KEY (dateID) REFERENCES dim_date(dateID),
+    CONSTRAINT fk_ratings_movie FOREIGN KEY (movieID) REFERENCES dim_movie(movieID),
+    CONSTRAINT fk_ratings_tag FOREIGN KEY (tagID) REFERENCES dim_tag(tagID)
 );
