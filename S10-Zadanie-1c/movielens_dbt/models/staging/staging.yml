@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: Očistenie a pretypovanie používateľa zo zdroja bronze.users.
+    columns:
+      - name: user_id
+        description: Identifikátor používateľa.
+        data_tests:
+          - not_null
+          - unique
+      - name: age
+        description: Identifikátor vekovej skupiny.
+      - name: gender
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['M', 'F']
+  - name: stg_movies
+    description: Očistenie a pretypovanie filmov zo zdroja bronze.movies.
+    columns:
+      - name: movie_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_ratings
+    description: Očistenie a pretypovanie hodnotení zo zdroja bronze.ratings.
+    columns:
+      - name: rating_id
+        data_tests:
+          - not_null
+          - unique
