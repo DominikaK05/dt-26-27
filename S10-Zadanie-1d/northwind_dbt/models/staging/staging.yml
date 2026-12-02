@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Očistenie a pretypovanie zákazníkov zo zdroja bronze.customers.
+    columns:
+      - name: customer_id
+        description: Identifikátor zákazníka.
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_employees
+    description: Očistenie a pretypovanie zamestnancov zo zdroja bronze.employees.
+    columns:
+      - name: employee_id
+        description: Identifikátor zamestnanca.
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_products
+    description: Očistenie a pretypovanie produktov zo zdroja bronze.products.
+    columns:
+      - name: product_id
+        description: Identifikátor produktu.
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_orders
+    description: Očistenie a pretypovanie objednávok zo zdroja bronze.orders.
+    columns:
+      - name: order_id
+        description: Identifikátor objednávky.
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_order_details
+    description: Položky objednávok zo zdroja bronze.order_details.
+    columns:
+      - name: order_detail_id
+        description: Identifikátor položky objednávky.
+        data_tests:
+          - not_null
+          - unique
