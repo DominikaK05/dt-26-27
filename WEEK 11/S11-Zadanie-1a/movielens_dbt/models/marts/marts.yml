@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: dim_user
+    description: Dimenzia používateľov.
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_movie
+    description: Dimenzia filmov.
+    columns:
+      - name: movie_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Dimenzia dátumu.
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_time
+    description: Dimenzia času.
+    columns:
+      - name: time_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_rating
+    description: Tabuľka faktov, jeden riadok = jedno hodnotenie.
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movie')
+                field: movie_id
+
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+
+      - name: rating
+        data_tests:
+          - not_null
