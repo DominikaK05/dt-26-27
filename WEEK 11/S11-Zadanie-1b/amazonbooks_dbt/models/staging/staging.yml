@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: stg_occupations
+    description: Zamestnania zo zdroja bronze.occupations.
+    columns:
+      - name: occupation_id
+        description: Identifikátor zamestnania.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_education_levels
+    description: Úrovne vzdelania zo zdroja bronze.education_levels.
+    columns:
+      - name: education_id
+        description: Identifikátor úrovne vzdelania.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_users
+    description: Očistenie používateľov zo zdroja bronze.users.
+    columns:
+      - name: user_id
+        description: Identifikátor používateľa.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: age
+        description: Vek používateľa.
+        data_tests:
+          - not_null
+
+      - name: gender
+        description: Pohlavie používateľa.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Male', 'Female']
+
+      - name: occupation_id
+        description: Zamestnanie používateľa.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_occupations')
+                field: occupation_id
+
+      - name: education_id
+        description: Vzdelanie používateľa.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_education_levels')
+                field: education_id
+
+  - name: stg_books
+    description: Očistené knihy zo zdroja bronze.books (bez duplicitných ISBN).
+    columns:
+      - name: isbn
+        description: Identifikátor knihy.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: title
+        description: Názov knihy.
+        data_tests:
+          - not_null
+
+  - name: stg_ratings
+    description: Hodnotenia kníh zo zdroja bronze.ratings.
+    columns:
+      - name: rating_id
+        description: Identifikátor hodnotenia.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: Používateľ, ktorý hodnotenie zadal.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+
+      - name: isbn
+        description: Hodnotená kniha.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_books')
+                field: isbn
+
+      - name: rating
+        description: Hodnotenie knihy (1 až 5).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: rated_at
+        description: Čas hodnotenia.
+        data_tests:
+          - not_null

@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: dim_user
+    description: Dimenzia používateľov (aktuálny stav, SCD Type 1). História je v snapshote snap_users.
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_book
+    description: Dimenzia kníh (SCD Type 1).
+    columns:
+      - name: isbn
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Dimenzia dátumu.
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_time
+    description: Dimenzia času.
+    columns:
+      - name: time_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_ratings
+    description: Tabuľka faktov, jeden riadok = jedno hodnotenie knihy.
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+
+      - name: isbn
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_book')
+                field: isbn
+
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+
+      - name: rating
+        data_tests:
+          - not_null
